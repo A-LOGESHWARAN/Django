@@ -166,6 +166,14 @@ docker-compose exec web python manage.py test
   - Redis supports distributed task queues
   - Docker enables easy deployment and service scaling
 
+### 🔄 Async Workflow Summary
+
+1. Client places an order
+2. Inventory is validated inside an atomic transaction
+3. Order is confirmed immediately
+4. A Celery task is dispatched for order confirmation
+5. Celery worker processes the task using Redis as broker
+
 ### ✅ Submission Notes
 
   - This repository includes the full backend implementation
