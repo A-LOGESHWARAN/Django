@@ -1,0 +1,20 @@
+from rest_framework import serializers
+from .models import Inventory
+
+class InventoryListSerializer(serializers.ModelSerializer):
+    product_title = serializers.CharField(source='product.title')
+    product_price = serializers.DecimalField(
+        source='product.price',
+        max_digits=10,
+        decimal_places=2
+    )
+    category_name = serializers.CharField(source='product.category.name')
+
+    class Meta:
+        model = Inventory
+        fields = [
+            'product_title',
+            'product_price',
+            'category_name',
+            'quantity'
+        ]

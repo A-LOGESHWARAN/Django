@@ -1,0 +1,20 @@
+# Core Django
+Django>=5.0,<6.0
+
+# Django REST Framework
+djangorestframework>=3.14
+
+# Redis integration for Django cache
+django-redis>=5.4
+
+# Celery for async tasks
+celery>=5.3
+
+# Redis Python client (Celery + django-redis depend on this)
+redis>=5.0
+
+# Fake data generation (seed command)
+faker>=24.0
+
+# Optional but useful for production-style setups
+python-dotenv>=1.0
